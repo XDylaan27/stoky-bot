@@ -1,47 +1,245 @@
 {
-  "nextId": 7,
+  "nextId": 25,
   "items": [
     {
       "code": "A1",
-      "cid": "cid_real_1",
+      "cid": null,
       "filename": "A1.webp",
       "title": "Sticker A1",
-      "createdAt": "2026-10-28T21:13:46.646Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A1-repaired-9d9112a63f23829e.webp",
+      "synced": true,
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A1-repaired-9d9112a63f23829e.webp"
     },
     {
       "code": "A2",
-      "cid": "cid_real_2",
+      "cid": null,
       "filename": "A2.webp",
       "title": "Sticker A2",
-      "createdAt": "2026-10-28T21:13:46.649Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "/stickers/stk_2.webp",
+      "synced": true,
+      "cachedPreviewUrl": "/stickers/stk_2.webp"
     },
     {
       "code": "A3",
-      "cid": "cid_real_3",
+      "cid": null,
       "filename": "A3.webp",
       "title": "Sticker A3",
-      "createdAt": "2026-10-28T21:13:46.651Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A3-repaired-7d9551171dfaea2b.webp",
+      "synced": true,
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A3-repaired-7d9551171dfaea2b.webp"
     },
     {
       "code": "A4",
-      "cid": "cid_real_4",
+      "cid": null,
       "filename": "A4.webp",
       "title": "Sticker A4",
-      "createdAt": "2026-10-28T21:13:46.652Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "/stickers/stk_4.webp",
+      "synced": true,
+      "cachedPreviewUrl": "/stickers/stk_4.webp"
     },
     {
       "code": "A5",
-      "cid": "cid_real_5",
+      "cid": null,
       "filename": "A5.webp",
       "title": "Sticker A5",
-      "createdAt": "2026-10-28T21:13:46.654Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "/stickers/stk_5.webp",
+      "synced": true,
+      "cachedPreviewUrl": "/stickers/stk_5.webp"
     },
     {
       "code": "A6",
-      "cid": "cid_real_6",
+      "cid": null,
       "filename": "A6.webp",
       "title": "Sticker A6",
-      "createdAt": "2026-10-28T21:13:46.655Z"
+      "createdAt": "2026-10-29T04:11:07.803133+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A6-repaired-cfe0571b7ae1b577.webp",
+      "synced": true,
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A6-repaired-cfe0571b7ae1b577.webp"
+    },
+    {
+      "code": "A7",
+      "cid": "7711980424453980949",
+      "filename": "A7.webp",
+      "title": "la casa de papel ❌\nla casa de éxito ✅",
+      "synced": true,
+      "createdAt": "2026-11-25T15:24:30.634612+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A7.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A7.webp"
+    },
+    {
+      "code": "A8",
+      "cid": "7691519805896426292",
+      "title": "the trivela and rabona is the best",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A8-repaired-52ab6bcbb826a606.webp",
+      "createdAt": "2026-10-29T04:19:51.779372+00:00",
+      "synced": true,
+      "filename": "A8.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A8-repaired-52ab6bcbb826a606.webp"
+    },
+    {
+      "code": "A9",
+      "cid": "7701805341024994054",
+      "title": "El bebé:",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A9.webp",
+      "createdAt": "2026-10-29T15:16:16.828659+00:00",
+      "synced": true,
+      "filename": "A9.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A9.webp"
+    },
+    {
+      "code": "A10",
+      "cid": "7701896555808899861",
+      "title": "Sticker A10",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A10-repaired-507a68d1dd81f241.webp",
+      "createdAt": "2026-10-29T15:22:22.10926+00:00",
+      "synced": true,
+      "filename": "A10.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/A10-repaired-507a68d1dd81f241.webp"
+    },
+    {
+      "code": "B1",
+      "cid": "7698951572763837191",
+      "title": "DESPERTÁ LOS NENES",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B1-repaired-5f709b10eef8470d.webp",
+      "createdAt": "2026-10-30T02:08:36.461707+00:00",
+      "synced": true,
+      "filename": "B1.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B1-repaired-5f709b10eef8470d.webp"
+    },
+    {
+      "code": "B2",
+      "cid": "7702230159755330310",
+      "title": "No mano, yo no salgo pa ningún lado",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B2-repaired-46b46f2c6fc7754f.webp",
+      "createdAt": "2026-10-30T02:15:21.650128+00:00",
+      "synced": true,
+      "filename": "B2.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B2-repaired-46b46f2c6fc7754f.webp"
+    },
+    {
+      "code": "B3",
+      "cid": "7693927736536482591",
+      "title": "what it sounded like",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B3.webp",
+      "createdAt": "2026-10-30T03:51:05.760365+00:00",
+      "synced": true,
+      "filename": "B3.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B3.webp"
+    },
+    {
+      "code": "B4",
+      "cid": "7694019983369995028",
+      "title": "Asi como lo ven tiene 2 champions jaj",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B4-repaired-dedcc51a31843081.webp",
+      "createdAt": "2026-10-30T05:38:55.055644+00:00",
+      "synced": true,
+      "filename": "B4.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B4-repaired-dedcc51a31843081.webp"
+    },
+    {
+      "code": "B5",
+      "cid": "7702344822506750733",
+      "title": "Avienten croquetas para esta perra envidia",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B5-repaired-bee61a6787d9325a.webp",
+      "createdAt": "2026-10-30T20:26:51.722164+00:00",
+      "synced": true,
+      "filename": "B5.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B5-repaired-bee61a6787d9325a.webp"
+    },
+    {
+      "code": "B6",
+      "cid": "7702440743705756436",
+      "title": "Sticker B6",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B6-repaired-c0854902cb3b8dfc.webp",
+      "createdAt": "2026-10-31T23:35:59.340498+00:00",
+      "synced": true,
+      "filename": "B6.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B6-repaired-c0854902cb3b8dfc.webp"
+    },
+    {
+      "code": "B7",
+      "cid": "7703275446679814913",
+      "title": "Con esa carita quién le dice que no",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B7-repaired-3a7b3ee391324694.webp",
+      "createdAt": "2026-11-05T03:34:02.169847+00:00",
+      "synced": true,
+      "filename": "B7.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B7-repaired-3a7b3ee391324694.webp"
+    },
+    {
+      "code": "B8",
+      "cid": "7702140008212333332",
+      "title": "el primo",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B8-repaired-99ac7868076bada7.webp",
+      "createdAt": "2026-11-05T03:34:24.294306+00:00",
+      "synced": true,
+      "filename": "B8.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B8-repaired-99ac7868076bada7.webp"
+    },
+    {
+      "code": "B9",
+      "cid": "7702915584261964562",
+      "title": "Era este",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B9-repaired-2249e1efdda8625a.webp",
+      "createdAt": "2026-11-05T15:07:01.653264+00:00",
+      "synced": true,
+      "filename": "B9.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B9-repaired-2249e1efdda8625a.webp"
+    },
+    {
+      "code": "B10",
+      "cid": "7704785107428623136",
+      "title": "yo viendo las dos versiones",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B10-repaired-c50eb645118ca302.webp",
+      "createdAt": "2026-11-06T05:31:20.439934+00:00",
+      "synced": true,
+      "filename": "B10.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/B10-repaired-c50eb645118ca302.webp"
+    },
+    {
+      "code": "C1",
+      "cid": "7704398574256063239",
+      "title": "Es el verdadero : no importa el lugar , si no la ocasion",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C1-repaired-86e4e99b19736309.webp",
+      "createdAt": "2026-11-06T18:47:13.84522+00:00",
+      "synced": true,
+      "filename": "C1.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C1-repaired-86e4e99b19736309.webp"
+    },
+    {
+      "code": "C2",
+      "cid": "7709573896969929492",
+      "filename": "C2.webp",
+      "title": "con precaución muchachos",
+      "synced": true,
+      "createdAt": "2026-11-25T15:56:24.301847+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C2-f07e4ebaaab13e1f.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C2-f07e4ebaaab13e1f.webp"
+    },
+    {
+      "code": "C3",
+      "cid": "7674468506599981825",
+      "filename": "C3.webp",
+      "title": "Sticker viral de TikTok",
+      "synced": true,
+      "createdAt": "2026-11-25T15:55:53.154572+00:00",
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C3-a5e6cb0f3531daf8.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C3-a5e6cb0f3531daf8.webp"
+    },
+    {
+      "code": "C4",
+      "filename": "C4.webp",
+      "cid": "7698063243708777232",
+      "title": "cuando dijiste Necesito que te conectes con la peor parte de",
+      "createdAt": "2026-11-25T16:17:26.554962+00:00",
+      "synced": true,
+      "previewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C4-d56a9ac48a1e70b3.webp",
+      "cachedPreviewUrl": "https://mpltesmsnwsxfkdmybbm.supabase.co/storage/v1/object/public/stoky-stickers/C4-d56a9ac48a1e70b3.webp"
     }
   ]
 }

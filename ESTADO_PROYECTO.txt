@@ -1,0 +1,14 @@
+STOKY BOT
+Estado al 10 de diciembre de 2026
+
+Bot de WhatsApp que convierte imágenes y animaciones de comentarios de TikTok
+en stickers WebP y mantiene un catálogo numérico. Usa Node.js, Baileys,
+ScrapTik, FFmpeg y Supabase.
+
+Esta entrega incorpora el arranque en la nube, la persistencia cifrada de
+la sesión, controles de acceso, sincronización del catálogo y mejoras en
+la detección y conversión de multimedia. Pasaron 44 pruebas locales.
+
+El README documenta el servicio en Render y su despliegue manual. Queda
+por comprobar la entrega de los stickers de esta revisión en WhatsApp Web
+y móvil con una cuenta vinculada.

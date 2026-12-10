@@ -1,0 +1,34 @@
+{
+  "cid": "7711980424453980949",
+  "aweme_id": "7711953072578202888",
+  "text": "la casa de papel ❌\nla casa de éxito ✅",
+  "content_type": 3,
+  "image_list": [
+    {
+      "crop_url": {
+        "height": 527,
+        "uri": "tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf",
+        "url_list": [
+          "https://p19-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-medium.image",
+          "https://p16-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-medium.image",
+          "https://p19-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-medium.jpeg"
+        ],
+        "url_prefix": null,
+        "width": 720
+      },
+      "origin_url": {
+        "height": 527,
+        "uri": "tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf",
+        "url_list": [
+          "https://p19-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-origin.image",
+          "https://p16-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-origin.image",
+          "https://p19-common-sign.media.example.invalid/tos-alisg-i-zt8igodiya-sg/28c506de1da149248fd5ad9565015acf~tplv-jj85edgx6n-image-origin.jpeg"
+        ],
+        "url_prefix": null,
+        "width": 720
+      },
+      "source": 0
+    }
+  ],
+  "text_to_image_item_ids": null
+}

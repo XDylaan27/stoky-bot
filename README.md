@@ -1,147 +1,67 @@
-# 🤖 Stoky Bot - TikTok Sticker Bot para WhatsApp
+# Stoky Bot
 
-Bot inteligente y modular de WhatsApp desarrollado con **Node.js**, **Baileys**, **wa-sticker-formatter**, **FFmpeg** y **Axios**. Permite convertir automáticamente comentarios con fotos/stickers de TikTok en stickers de WhatsApp, gestionar un catálogo local con consumo cero de cuota, administrar claves dinámicas de RapidAPI y controlar el acceso mediante un sistema seguro de invitaciones y modo privado.
+## Render
 
----
+Servicio gratuito: https://stoky-bot.onrender.com/health. Arranque remoto: npm run start:cloud; Node.js 24. Los despliegues son manuales para evitar reinicios inesperados al subir cambios.
 
-## 🌟 Características Principales
+La sesion completa de Baileys se guarda cifrada con AES-256-GCM en Supabase a traves de una funcion privada, junto con las llaves dinamicas y el estado del bot. STOKY_STATE_URL, STOKY_STATE_TOKEN y STOKY_STATE_KEY se configuran exclusivamente como secretos del servidor. No subir .env.cloud.local ni auth_info_baileys. Perder la clave de cifrado impide recuperar la sesion.
 
-- 🎯 **Conversión Automática:** Envía cualquier enlace de comentario de TikTok con foto o sticker y Stoky lo convertirá en sticker de WhatsApp al instante.
-- 🔑 **Pool de Multi-Keys & Failover:** Soporte para múltiples claves de RapidAPI (`ScrapTik`) con rotación automática ante cuotas agotadas o errores.
-- ⚡ **Comando Dinámico de Claves:** Agrega nuevas API keys en caliente desde WhatsApp (`stoky newkey <clave>`) sin reiniciar el bot.
-- 🔒 **Modo Privado & Sistema de Invitaciones:**
-  - Control de acceso por lista blanca (`whitelist`).
-  - Generación de códigos de invitación de un solo uso (`stoky invite` ➔ `unirme STK-XXXX`).
-  - Gestión remota de permisos (`stoky kick <numero>`).
-- 📊 **Auditoría e Historial:** Registro detallado de usuarios, stickers creados y detección de comentarios que requirieron paginación profunda (`stoky historia`).
-- 📚 **Catálogo Integrado (0 Cuota API):** Catálogo de stickers locales servidos directamente desde caché sin consumir peticiones (`stoky catalogo`, `sticker A1`, `stickers A1 A2`).
-- 🛡️ **Protecciones Anti-Ban / Anti-Spam:**
-  - Marcado de lectura con simulación humana.
-  - Presencia interactiva ("Escribiendo...").
-  - Cola secuencial con cooldown configurable entre envíos.
-  - Respuestas asíncronas con reacciones de estado (⏳, ✅, ❌).
+Un bloqueo de 90 segundos, renovado cada 20 segundos, evita conexiones simultaneas entre despliegues. La nueva instancia espera mientras la anterior libera la sesion. Las claves de autenticacion se guardan en cada actualizacion; preferencias e historial se guardan cada 20 segundos y al cerrar ordenadamente. Una caida abrupta puede perder hasta ese intervalo de preferencias, no implica que deba generarse un QR nuevo.
 
----
+Supabase Cron consulta /health cada cinco minutos (job stoky-render-health). No consume RapidAPI. El endpoint informa whatsapp=open cuando la conexion esta lista. Render gratuito puede reiniciar o suspender el servicio por limites; el monitor no garantiza disponibilidad absoluta. Una sesion revocada por WhatsApp requiere volver a vincular.
 
-## 📁 Estructura del Proyecto
+Mientras Render este conectado, no ejecutar npm start en el portatil con la copia antigua de la misma sesion. Antes de volver al equipo local, detener Render y recuperar la version mas reciente de la sesion. El bloqueo remoto no protege ejecuciones locales con archivos antiguos.
 
-```text
-bot-sticker-tiktok/
-├── .env.example              # Plantilla de variables de entorno
-├── .gitignore                # Reglas de exclusión (tokens, sesiones, logs)
-├── package.json              # Dependencias y scripts
-├── README.md                 # Documentación completa
-├── data/
-│   ├── catalog.json          # Registro del catálogo local de stickers
-│   └── stickers_cache/       # Almacenamiento local de stickers (.webp)
-└── src/
-    ├── config.js             # Carga y validación de variables de entorno
-    ├── index.js              # Inicialización de Baileys, eventos y comandos
-    ├── queue.js              # Cola secuencial con rate limiting y anti-spam
-    ├── services/
-    │   ├── catalogService.js # Gestión de stickers locales y pedidos en lote
-    │   ├── stateService.js   # Persistencia de estado, whitelist, historial e invitaciones
-    │   ├── stickerService.js # Conversión y optimización a WebP 512x512
-    │   └── tiktokService.js  # Scraper de TikTok, pool dinámico de RapidAPI y failover
-    └── utils/
-        ├── delay.js          # Temporizadores con varianza aleatoria humana
-        └── logger.js         # Configuración del logger Pino
-```
+TIKTOK_DEBUG=false desactiva las trazas de conversion y las muestras de diagnostico. Se conservan errores y avisos operativos.
 
----
+Bot de WhatsApp que convierte multimedia de comentarios de TikTok a stickers WebP. Usa Baileys, ScrapTik/RapidAPI, FFmpeg y node-webpmux.
 
-## 🛠️ Requisitos Previos
+## Arranque
 
-- **Node.js**: v18 o superior (v20+ recomendado).
-- **FFmpeg**: Instalado en el sistema (en Android/Termux: `pkg install ffmpeg`).
-- **Cuenta en RapidAPI**: Claves para la API de TikTok (`ScrapTik`).
-- **WhatsApp**: Teléfono con WhatsApp para vincular mediante código QR o código de emparejamiento.
+Requiere Node.js 20 o superior. Ejecuta npm ci, copia .env.example a .env y configura ALLOWED_JID (tu numero autorizado con codigo de pais) y RAPIDAPI_KEYS (una o varias claves separadas por coma con acceso a ScrapTik). Ejecuta npm start y escanea el QR con la cuenta de WhatsApp del bot. Alternativamente configura PAIRING_NUMBER con el numero del bot para obtener un codigo de vinculacion. Los comandos administrativos se envian desde la cuenta vinculada: ALLOWED_JID autoriza uso, no concede administracion.
 
----
+En Windows/Linux se intenta usar FFmpeg incluido; en Termux instala FFmpeg del sistema.
 
-## 📦 Instalación
+## Comandos
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/XDylaan27/stoky-bot.git
-   cd stoky-bot
-   ```
+- iniciar-bot / pausar-bot: activa o pausa conversiones de enlaces para ese chat. Los comandos siguen disponibles.
+- stoky estado, stoky ayuda, stoky admin, stoky-quota
+- stoky catalogo, sticker A1, stickers A1 A2
+- unirme CODIGO
+- Desde la cuenta vinculada: stoky private, stoky public, stoky invite, stoky kick NUMERO, stoky historia, stoky newkey CLAVE.
 
-2. Instala las dependencias:
-   ```bash
-   npm install
-   ```
+Arranca privado si no existe estado guardado. Conserva el modo existente al reiniciar. La pausa se guarda en disco. No compartas .env ni auth_info_baileys.
 
-3. Configura las variables de entorno:
-   ```bash
-   cp .env.example .env
-   ```
+## Catalogo y configuracion
 
-4. Edita el archivo `.env` con tus datos:
-   ```env
-   ALLOWED_JID=573001234567@s.whatsapp.net
-   RAPIDAPI_KEYS=tu_primera_key,tu_segunda_key
-   RAPIDAPI_HOST=scraptik.p.rapidapi.com
-   STICKER_PACK=Stoky Stickers
-   STICKER_AUTHOR=Stoky Bot
-   COOLDOWN_SECONDS=5
-   ```
+SUPABASE_URL y SUPABASE_KEY son opcionales. Sin ellas funciona el catalogo local. Para publicar necesitas el bucket stoky-stickers y la tabla stoky_stickers con code unico, title, preview_url y cid. Al iniciar se recupera el catalogo remoto y sus archivos; si un codigo local corresponde a otro comentario, se conserva el publicado y se asigna un codigo libre al nuevo.
 
----
+Los archivos nuevos usan nombres con hash y se insertan sin sobrescribir. Esta sincronizacion requiere SELECT e INSERT en la tabla y SELECT e INSERT sobre el bucket; no requiere UPDATE publico. Los fallos se reintentan cada minuto y sobreviven al reinicio. CATALOG_URL define el enlace compartido. El orden es numerico dentro de cada grupo: A1, A2, ... A10, B1.
 
-## 🚀 Inicio y Vinculación
+Para futuras actualizaciones de registros protegidos, usa una identidad autenticada del bot con politicas RLS de SELECT/UPDATE limitadas a sus datos. Alternativamente, el proceso privado del bot admite SUPABASE_SERVICE_ROLE_KEY; esta clave evita RLS y nunca debe estar en el frontend ni en variables NEXT_PUBLIC_. No se necesita para insertar los stickers con los permisos actuales.
 
-Inicia el servicio con:
+Los codigos siguen A1..Z10, AA1, etc. El indice corrupto detiene el arranque para evitar sobrescribirlo. Conserva copias de data y de la sesion.
 
-```bash
-npm start
-```
+MAX_COMMENT_PAGES limita el coste de busqueda (10 por defecto, maximo 100). No garantiza encontrar cualquier comentario: respuestas no incluidas por el proveedor, comentarios eliminados o fuera de esas paginas siguen sin estar disponibles. La cuota inicial es desconocida hasta recibir cabeceras de RapidAPI; el saldo mide solicitudes, no stickers.
 
-### Primera Vinculación:
-1. En la consola aparecerá un código QR.
-2. Abre **WhatsApp** en tu teléfono ➔ **Dispositivos vinculados** ➔ **Vincular un dispositivo**.
-3. Escanea el código QR.
-4. La sesión se guardará en `auth_info_baileys/` para reconexiones automáticas sin requerir escaneo futuro.
+Se mantienen pausas de lectura, escritura y envio; los envios se serializan y las conversiones tienen cooldown configurable. Esto no garantiza evitar bloqueos de WhatsApp.
 
----
+## Verificacion
 
-## 📋 Lista de Comandos
+Ejecuta npm test para las regresiones y pruebas de integracion locales. No necesitan credenciales reales ni WhatsApp vinculado. Las pruebas reales contra ScrapTik y la entrega final por WhatsApp si requieren configuracion y una cuenta vinculada.
 
-### Comandos Generales (Usuarios Autorizados)
-| Comando | Descripción |
-|---|---|
-| `<enlace de tiktok>` | Convierte la foto/sticker del comentario a sticker de WhatsApp. |
-| `stoky catalogo` | Muestra el enlace al catálogo interactivo y las instrucciones de pedido. |
-| `sticker <código>` | Envía un sticker del catálogo local sin gastar peticiones (ej: `sticker A1`). |
-| `stickers <código1> <código2>...` | Envía múltiples stickers locales en lote (ej: `stickers A1 A3 A5`). |
-| `unirme <código>` | Canjea un código de invitación para registrarte en la lista autorizada. |
-| `stoky-quota` | Consulta el estado y peticiones restantes en RapidAPI. |
-| `stoky estado` | Informa si Stoky está activo o en pausa. |
-| `stoky -h` | Muestra la ayuda con todos los comandos disponibles. |
+## Estado de compatibilidad animada
 
-### Comandos de Administrador (Solo desde tu chat / `fromMe`)
-| Comando | Descripción |
-|---|---|
-| `iniciar-bot` | Activa las respuestas del bot. |
-| `pausar-bot` | Pone a Stoky en pausa temporal. |
-| `stoky private on` | Activa el modo privado (ignora mensajes fuera de la whitelist). |
-| `stoky private off` | Desactiva el modo privado (modo público). |
-| `stoky private status` | Consulta si el modo privado está activo y cuántos autorizados hay. |
-| `stoky invite` | Genera un código de invitación de un solo uso (`STK-XXXX`). |
-| `stoky kick <número>` | Remueve a un usuario de la lista autorizada. |
-| `stoky historia` | Muestra estadísticas de uso, usuarios activos y stickers de alto consumo. |
-| `stoky newkey <clave>` | Valida y agrega una nueva API key a la rotación en vivo y la guarda en `.env`. |
+Las animaciones WebP se decodifican con libwebp (WebAssembly incluido en node-webpmux), se componen respetando blend/dispose y se convierten a fotogramas completos de 512x512 con fondo transparente. Se limita a 6 segundos, 180 fotogramas de entrada y un lienzo de hasta 1024x1024 pixeles equivalentes. Se comprime hasta 480 KiB antes de agregar metadatos. Los archivos antiguos no se migran automaticamente. La comprobacion en WhatsApp Web y movil sigue siendo necesaria.
 
----
+El host tiktok-scraper7 usa /comment/list y recibe el identificador de video en url. Las pruebas de rotacion usan respuestas simuladas: no certifican suscripcion ni cuota real.
 
-## 🛡️ Medidas Anti-Ban Implementadas
+## Conversion y diagnostico
 
-1. **Simulación de presencia humana:** Tiempos de lectura naturales y pausas de cálculo antes de enviar stickers.
-2. **Cola secuencial asíncrona:** Previene ráfagas de mensajes simultáneos respetando un cooldown de seguridad.
-3. **Manejo inteligente de cuota:** Detecta límites de peticiones antes de fallar y conmuta a la siguiente clave disponible.
+Cada conversion usa una carpeta temporal exclusiva con input y output separados, incluso cuando ambos son WebP. Se eliminan al terminar o fallar. Se respetan FFMPEG_PATH y un timeout de 60 segundos. El formato se decide por los bytes descargados, no por el nombre animated_url de ScrapTik. Los WebP estaticos grandes se comprimen progresivamente y todos los resultados se validan (512x512, tamano y metadatos) antes del envio.
 
----
+Con TIKTOK_DEBUG=true se registran la descarga, formato real, comando FFmpeg y resultado en scratch/tiktok-debug.jsonl. Se conserva el ultimo archivo descargado en scratch/last-media-download.bin para reproducir fallos sin gastar otra consulta. Los errores status_code de ScrapTik se detectan antes de buscar comentarios. Las pruebas integradas utilizan HTTP local, el binario real de FFmpeg, libwebp y la preparacion cifrada de Baileys con subida simulada; no envian mensajes ni consumen RapidAPI.
 
-## 📄 Licencia
+## Formatos de fotos de ScrapTik
 
-Desarrollado por [Dylan](https://github.com/XDylaan27). Proyecto de uso personal y educativo.
+Las fotos pueden llegar en image_list con origin_url o crop_url. El detector conserva las URLs alternativas de la misma imagen, prefiere las versiones JPEG/PNG/WebP explicitas y usa otro servidor/formato si falla la descarga o conversion (maximo seis intentos sin repetir la consulta RapidAPI). Los stickers animados conservan sus URLs animadas; no se sustituyen silenciosamente por otro comentario ni por una imagen estatica. La respuesta real que expuso este caso esta en test/fixtures/scraptik-photo-comment.json, con firmas y hosts reemplazados.
