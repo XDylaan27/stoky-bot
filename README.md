@@ -65,3 +65,4 @@ Con TIKTOK_DEBUG=true se registran la descarga, formato real, comando FFmpeg y r
 ## Formatos de fotos de ScrapTik
 
 Las fotos pueden llegar en image_list con origin_url o crop_url. El detector conserva las URLs alternativas de la misma imagen, prefiere las versiones JPEG/PNG/WebP explicitas y usa otro servidor/formato si falla la descarga o conversion (maximo seis intentos sin repetir la consulta RapidAPI). Los stickers animados conservan sus URLs animadas; no se sustituyen silenciosamente por otro comentario ni por una imagen estatica. La respuesta real que expuso este caso esta en test/fixtures/scraptik-photo-comment.json, con firmas y hosts reemplazados.
+
